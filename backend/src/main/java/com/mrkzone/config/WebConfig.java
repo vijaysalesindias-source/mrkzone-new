@@ -63,7 +63,7 @@ public class WebConfig implements WebMvcConfigurer {
                         }
 
                         if (resourcePath.startsWith("api/")
-                                || resourcePath.startsWith("h2-console")
+
                                 || resourcePath.startsWith("swagger-ui")
                                 || resourcePath.startsWith("v3/api-docs")) {
                             return null;
