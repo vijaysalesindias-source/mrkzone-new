@@ -235,11 +235,11 @@ export default function ProductDetailPage({ productId, onNavigate }) {
             </div>
 
             {/* Main Interactive Zoom Canvas */}
-            <div className="flex-1 bg-white rounded-lg border border-gray-200 p-4 flex items-center justify-center relative min-h-[360px] sm:min-h-[460px] zoom-container overflow-hidden group">
+            <div className="flex-1 bg-white rounded-lg border border-gray-200 p-4 flex items-center justify-center relative min-h-[360px] sm:min-h-[460px] overflow-hidden">
               <img
                 src={resolveMediaUrl(images[selectedImage] || images[0])}
                 alt={product.title}
-                className="max-h-[420px] max-w-full object-contain zoom-image"
+                className="max-h-[420px] max-w-full object-contain"
               />
 
               {/* Wishlist Button */}
@@ -253,9 +253,6 @@ export default function ProductDetailPage({ productId, onNavigate }) {
                 <Heart className={`w-5 h-5 ${inWishlist ? 'fill-current' : ''}`} />
               </button>
 
-              <span className="absolute bottom-2 left-2 text-[10px] text-gray-400 font-medium bg-white/80 px-2 py-0.5 rounded pointer-events-none">
-                Hover to zoom
-              </span>
             </div>
           </div>
 
