@@ -92,7 +92,7 @@ export default function ProductCard({ product, onNavigate, imagePriority = false
           height="400"
           decoding="async"
           fetchPriority={imagePriority ? 'high' : 'auto'}
-          className={`w-full h-full object-contain ${homePage ? 'scale-110 group-hover:scale-110' : ''} transition-transform duration-300`}
+          className="w-full h-full object-contain transition-transform duration-300"
           loading={imagePriority ? 'eager' : 'lazy'}
         />
       </div>
