@@ -79,7 +79,7 @@ public class DataInitializer implements CommandLineRunner {
         userRepository.save(configuredAdmin);
 
         if (!couponRepository.existsByCodeIgnoreCase("AMAZON100")) {
-            couponRepository.save(new Coupon(
+            saveCouponIfMissing(new Coupon(
                     "AMAZON100",
                     "Flat ₹100 OFF on orders above ₹999",
                     Coupon.DiscountType.FIXED,
@@ -87,57 +87,54 @@ public class DataInitializer implements CommandLineRunner {
             ));
         }
 
-        seedAdditionalAmazonCatalog();
-        // Keep the mobile catalogue available even when the database was initialized earlier.
-        seedMobileCatalog();
-
         // Always initialize delivery zones, even if database already exists
         seedDeliveryZones();
+        // Catalog initialization is idempotent; do not skip it based on user count.
 
-        if (userRepository.count() > 2) {
-            return; // Already initialized full catalog
-        }
 
         // 3. Categories
-        Category catElectronics = categoryRepository.save(new Category(
+        Category catElectronics = getOrCreateCategory(new Category(
                 "Electronics", "electronics", "Televisions, Home Entertainment, Smart Tech",
                 "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=600", "Tv", true, 1
         ));
 
-        Category catMobiles = categoryRepository.save(new Category(
+        Category catMobiles = getOrCreateCategory(new Category(
                 "Smartphones & Accessories", "smartphones", "Latest 5G Phones, Chargers, Cases",
                 "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600", "Smartphone", true, 2
         ));
 
-        Category catLaptops = categoryRepository.save(new Category(
+        Category catLaptops = getOrCreateCategory(new Category(
                 "Computers & Laptops", "laptops-computers", "Ultrabooks, Gaming Rigs, Monitors",
                 "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600", "Laptop", true, 3
         ));
 
-        Category catAudio = categoryRepository.save(new Category(
+        Category catAudio = getOrCreateCategory(new Category(
                 "Audio & Headphones", "audio-headphones", "TWS Earbuds, Over-Ear ANC, Soundbars",
                 "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600", "Headphones", true, 4
         ));
 
-        Category catWearables = categoryRepository.save(new Category(
+        Category catWearables = getOrCreateCategory(new Category(
                 "Smartwatches & Wearables", "smartwatches", "Fitness Trackers, Luxury Smartwatches",
                 "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600", "Watch", true, 5
         ));
 
-        Category catFashion = categoryRepository.save(new Category(
+        Category catFashion = getOrCreateCategory(new Category(
                 "Fashion & Apparel", "fashion", "Men's, Women's Clothing & Outerwear",
                 "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600", "Shirt", true, 6
         ));
 
-        Category catFootwear = categoryRepository.save(new Category(
+        Category catFootwear = getOrCreateCategory(new Category(
                 "Footwear & Sneakers", "footwear", "Running Shoes, Casual Sneakers, Formal",
                 "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600", "Footprints", true, 7
         ));
 
-        Category catHome = categoryRepository.save(new Category(
+        Category catHome = getOrCreateCategory(new Category(
                 "Home & Kitchen", "home-kitchen", "Appliances, Cookware, Smart Home",
                 "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600", "Home", true, 8
         ));
+
+        // Seed additional catalog after all required categories exist.
+        seedAdditionalAmazonCatalog();
 
         // 4. Brands
         Brand brandApple = getOrCreateBrand(
@@ -372,7 +369,7 @@ public class DataInitializer implements CommandLineRunner {
         );
 
         // 6. Banners
-        bannerRepository.save(new Banner(
+        saveBannerIfMissing(new Banner(
                 "Amazon Great Indian Festival Sale",
                 "Up to 60% OFF on Flagship Smartphones, Laptops & Premium Audio",
                 "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1600",
@@ -382,7 +379,7 @@ public class DataInitializer implements CommandLineRunner {
                 1
         ));
 
-        bannerRepository.save(new Banner(
+        saveBannerIfMissing(new Banner(
                 "Next-Gen 5G Smartphones Festival",
                 "Exchange bonus up to ₹10,000 + Instant Bank Discounts with No Cost EMI",
                 "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600",
@@ -392,7 +389,7 @@ public class DataInitializer implements CommandLineRunner {
                 2
         ));
 
-        bannerRepository.save(new Banner(
+        saveBannerIfMissing(new Banner(
                 "Unbeatable Audio & Noise Cancelling",
                 "Hear every note in high fidelity with Sony, Apple, and boAt sound systems",
                 "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1600",
@@ -403,22 +400,22 @@ public class DataInitializer implements CommandLineRunner {
         ));
 
         // 7. Coupons
-        couponRepository.save(new Coupon(
+        saveCouponIfMissing(new Coupon(
                 "MRK100", "Flat ₹100 OFF on orders above ₹999",
                 Coupon.DiscountType.FIXED, 100.0, 999.0, 100.0
         ));
 
-        couponRepository.save(new Coupon(
+        saveCouponIfMissing(new Coupon(
                 "SUPER500", "Flat ₹500 OFF on orders above ₹3,999",
                 Coupon.DiscountType.FIXED, 500.0, 3999.0, 500.0
         ));
 
-        couponRepository.save(new Coupon(
+        saveCouponIfMissing(new Coupon(
                 "WELCOME10", "10% OFF for new shoppers (Max ₹1,000)",
                 Coupon.DiscountType.PERCENTAGE, 10.0, 500.0, 1000.0
         ));
 
-        couponRepository.save(new Coupon(
+        saveCouponIfMissing(new Coupon(
                 "FESTIVE20", "20% Festive Savings (Max ₹2,500 on ₹5,000+)",
                 Coupon.DiscountType.PERCENTAGE, 20.0, 5000.0, 2500.0
         ));
@@ -429,14 +426,14 @@ public class DataInitializer implements CommandLineRunner {
         if (!allProducts.isEmpty()) {
             Product p1 = allProducts.get(0);
 
-            reviewRepository.save(new Review(
+            saveReviewIfMissing(new Review(
                     p1, null, "Rahul Sharma", 5,
                     "Incredible build quality and outstanding battery!",
                     "Upgraded from my 3 year old phone. The lightweight titanium feel is unmatched. The camera produces breathtaking low-light portraits. Fast delivery to Mumbai in just 1 day!",
                     true
             ));
 
-            reviewRepository.save(new Review(
+            saveReviewIfMissing(new Review(
                     p1, null, "Priya Nair", 5,
                     "Worth every single rupee. Seamless experience.",
                     "Super quick setup, USB-C makes transferring high-res video a breeze. MRK ZONE packed it safely with tamper-proof security seals.",
@@ -569,6 +566,26 @@ public class DataInitializer implements CommandLineRunner {
                 )));
     }
 
+
+    private void saveBannerIfMissing(Banner banner) {
+        if (bannerRepository.findByTitleIgnoreCase(banner.getTitle()).isEmpty()) {
+            bannerRepository.save(banner);
+        }
+    }
+
+    private void saveCouponIfMissing(Coupon coupon) {
+        if (!couponRepository.existsByCodeIgnoreCase(coupon.getCode())) {
+            couponRepository.save(coupon);
+        }
+    }
+
+    private void saveReviewIfMissing(Review review) {
+        if (!reviewRepository.existsByReviewerNameAndTitle(
+                review.getReviewerName(), review.getTitle())) {
+            reviewRepository.save(review);
+        }
+    }
+
     private void createSampleProduct(String title, String slug, String sku, String model,
                                      String desc, String shortDesc, Brand brand, Category cat,
                                      Double price, Double mrp, Integer stock,
@@ -632,9 +649,6 @@ public class DataInitializer implements CommandLineRunner {
 
     private void seedAdditionalAmazonCatalog() {
 
-        if (productRepository.findBySku("SKU-AMZ-FIRETV4K").isPresent()) {
-            return;
-        }
 
         Brand brandAmazon = getOrCreateBrand(
                 "Amazon", "amazon",
@@ -836,4 +850,10 @@ public class DataInitializer implements CommandLineRunner {
                 "{\"Power\":\"1 AA Battery (included)\",\"Bristles\":\"Soft CrissCross\",\"Movement\":\"Dual action rotating head\"}"
         );
     }
+
+    private Category getOrCreateCategory(Category category) {
+        return categoryRepository.findBySlug(category.getSlug())
+                .orElseGet(() -> categoryRepository.save(category));
+    }
+
 }

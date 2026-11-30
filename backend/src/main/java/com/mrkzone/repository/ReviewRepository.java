@@ -14,6 +14,7 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
     List<Review> findByProductIdAndStatusOrderByCreatedAtDesc(Long productId, Review.ReviewStatus status);
     List<Review> findByUserIdOrderByCreatedAtDesc(Long userId);
     List<Review> findAllByOrderByCreatedAtDesc();
+    boolean existsByReviewerNameAndTitle(String reviewerName, String title);
 
     long countByProductIdAndStatus(Long productId, Review.ReviewStatus status);
 
