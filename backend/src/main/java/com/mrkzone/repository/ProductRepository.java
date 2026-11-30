@@ -25,7 +25,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByBrandIdAndActiveTrue(Long brandId);
 
     @Query("SELECT p FROM Product p WHERE p.active = true AND " +
-           "(:keyword IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
+           "(:keyword = '' OR LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
            " LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
            " LOWER(p.brand.name) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
            " LOWER(p.category.name) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +

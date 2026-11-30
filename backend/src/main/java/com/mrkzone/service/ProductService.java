@@ -65,7 +65,7 @@ public class ProductService {
 
         Pageable pageable = PageRequest.of(page, size, sort);
         return productRepository.searchProducts(
-                keyword != null && !keyword.trim().isEmpty() ? keyword.trim() : null,
+                keyword != null && !keyword.trim().isEmpty() ? keyword.trim() : "",
                 categoryId,
                 brandId,
                 minPrice,
