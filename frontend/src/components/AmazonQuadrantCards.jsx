@@ -579,7 +579,7 @@ export default function AmazonQuadrantCards({ onNavigate, onOpenAuth }) {
                           src={item.img}
                           alt={item.name}
                           loading="eager"
-                          className="max-h-full max-w-full object-cover group-hover/item:scale-105 transition-transform duration-300 rounded"
+                          className="max-h-full max-w-full object-cover transition-transform duration-300 rounded"
                         />
 
                         {/* Signature Amazon Yellow/Orange Price Badge */}

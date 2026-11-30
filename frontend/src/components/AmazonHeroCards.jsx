@@ -149,7 +149,7 @@ export default function AmazonHeroCards({ onNavigate }) {
                 decoding="async"
               src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
               alt="Bestselling Kurtas"
-              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 filter brightness-[0.9]"
+              className="w-full h-full object-cover object-top transition-transform duration-500 filter brightness-[0.9]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/70" />
           </div>
@@ -196,7 +196,7 @@ export default function AmazonHeroCards({ onNavigate }) {
                 decoding="async"
               src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=600"
               alt="Laundry Essentials"
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover object-center transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-transparent to-white/90" />
           </div>
@@ -299,7 +299,7 @@ export default function AmazonHeroCards({ onNavigate }) {
                 decoding="async"
               src="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=600"
               alt="Cookware"
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover object-center transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-transparent to-black/70" />
           </div>
