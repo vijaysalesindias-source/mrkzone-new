@@ -12,6 +12,12 @@ export default function CategoryBar({ onNavigate, onOpenCategoryDrawer }) {
     { label: 'Fresh' },
     { label: 'Grocery & Gourmet Foods' },
     { label: 'Electronics', slug: 'electronics' },
+    { label: "Men's Shoes", slug: 'mens-shoes' },
+    { label: "Kids' Shoes", slug: 'kids-shoes' },
+    { label: "Men's Clothing", slug: 'mens-clothing' },
+    { label: 'Goggles', slug: 'goggles' },
+    { label: 'Luxury Watches', slug: 'luxury-watches' },
+    { label: 'Makeup', slug: 'makeup' },
     { label: 'New Releases' },
   ];
 

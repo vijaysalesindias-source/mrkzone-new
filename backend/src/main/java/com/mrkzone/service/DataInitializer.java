@@ -133,6 +133,32 @@ public class DataInitializer implements CommandLineRunner {
                 "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600", "Home", true, 8
         ));
 
+        // Additional MRK ZONE categories (idempotent initialization)
+        getOrCreateCategory(new Category(
+                "Men's Shoes", "mens-shoes", "Men's footwear and shoes",
+                "", "Footprints", true, 9
+        ));
+        getOrCreateCategory(new Category(
+                "Kids' Shoes", "kids-shoes", "Shoes for kids",
+                "", "Footprints", true, 10
+        ));
+        getOrCreateCategory(new Category(
+                "Men's Clothing", "mens-clothing", "Men's clothing and apparel",
+                "", "Shirt", true, 11
+        ));
+        getOrCreateCategory(new Category(
+                "Goggles", "goggles", "Goggles and eyewear",
+                "", "Glasses", true, 12
+        ));
+        getOrCreateCategory(new Category(
+                "Luxury Watches", "luxury-watches", "Premium and luxury watches",
+                "", "Watch", true, 13
+        ));
+        getOrCreateCategory(new Category(
+                "Makeup", "makeup", "Makeup and beauty products",
+                "", "Sparkles", true, 14
+        ));
+
         // Seed additional catalog after all required categories exist.
         seedAdditionalAmazonCatalog();
 

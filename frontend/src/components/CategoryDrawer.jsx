@@ -111,6 +111,12 @@ export default function CategoryDrawer({ isOpen, onClose, onNavigate }) {
                 { name: 'Fashion & Apparel', slug: 'fashion' },
                 { name: 'Footwear & Running Shoes', slug: 'footwear' },
                 { name: 'Home & Kitchen Appliances', slug: 'home-kitchen' },
+                { name: "Men's Shoes", slug: 'mens-shoes' },
+                { name: "Kids' Shoes", slug: 'kids-shoes' },
+                { name: "Men's Clothing", slug: 'mens-clothing' },
+                { name: 'Goggles', slug: 'goggles' },
+                { name: 'Luxury Watches', slug: 'luxury-watches' },
+                { name: 'Makeup', slug: 'makeup' },
               ].map((cat, idx) => (
                 <button
                   key={idx}
