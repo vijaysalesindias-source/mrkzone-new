@@ -1,30 +1,19 @@
+```jsx
 import React from 'react';
-
-import {
-  Menu,
-  Smartphone,
-  Crown,
-  Laptop,
-  Footprints,
-  Shirt,
-  Glasses,
-  Watch,
-  Brush,
-  Sparkles,
-} from 'lucide-react';
+import { Menu } from 'lucide-react';
 
 export default function CategoryBar({ onNavigate, onOpenCategoryDrawer }) {
   const categoryLinks = [
-    { label: 'Mobiles', slug: 'smartphones', icon: Smartphone },
-    { label: 'Prime', icon: Crown },
-    { label: 'Electronics', slug: 'electronics', icon: Laptop },
-    { label: "Men's Shoes", slug: 'mens-shoes', icon: Footprints },
-    { label: "Kids' Shoes", slug: 'kids-shoes', icon: Footprints },
-    { label: "Men's Clothing", slug: 'mens-clothing', icon: Shirt },
-    { label: 'Goggles', slug: 'goggles', icon: Glasses },
-    { label: 'Luxury Watches', slug: 'luxury-watches', icon: Watch },
-    { label: 'Makeup', slug: 'makeup', icon: Brush },
-    { label: 'New Releases', icon: Sparkles },
+    { label: 'Mobiles', slug: 'smartphones', icon: '📱' },
+    { label: 'Prime', icon: '👑' },
+    { label: 'Electronics', slug: 'electronics', icon: '💻' },
+    { label: "Men's Shoes", slug: 'mens-shoes', icon: '👟' },
+    { label: "Kids' Shoes", slug: 'kids-shoes', icon: '👟' },
+    { label: "Men's Clothing", slug: 'mens-clothing', icon: '👕' },
+    { label: 'Goggles', slug: 'goggles', icon: '🕶️' },
+    { label: 'Luxury Watches', slug: 'luxury-watches', icon: '⌚' },
+    { label: 'Makeup', slug: 'makeup', icon: '💄' },
+    { label: 'New Releases', icon: '✨' },
   ];
 
   return (
@@ -41,13 +30,14 @@ export default function CategoryBar({ onNavigate, onOpenCategoryDrawer }) {
         </button>
 
         {categoryLinks.map((item) => {
-          const Icon = item.icon;
           const className =
             "flex items-center gap-2 px-2 py-2 rounded hover:ring-1 hover:ring-white transition whitespace-nowrap text-white shrink-0";
 
           const content = (
             <>
-              <Icon className="w-6 h-6 shrink-0" strokeWidth={2.2} />
+              <span className="text-xl leading-none shrink-0">
+                {item.icon}
+              </span>
               <span>{item.label}</span>
             </>
           );
@@ -77,3 +67,4 @@ export default function CategoryBar({ onNavigate, onOpenCategoryDrawer }) {
     </nav>
   );
 }
+```
