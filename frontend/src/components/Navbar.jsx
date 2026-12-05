@@ -302,7 +302,7 @@ export default function Navbar({ onNavigate, onOpenPincodeModal, onOpenCategoryD
       </div>
 
       {/* Amazon-style secondary navigation row from the supplied reference */}
-      <nav className="hidden md:flex h-[40px] items-center justify-between gap-4 bg-[#232f3e] px-4 text-white overflow-hidden">
+      <nav className="hidden">
         <div className="flex min-w-0 items-center gap-5 whitespace-nowrap text-[14px]">
           <button type="button" onClick={onOpenCategoryDrawer} className="flex items-center gap-1 font-bold px-1 py-1 rounded hover:outline hover:outline-1 hover:outline-white"><Menu className="h-5 w-5" />All</button>
           <button onClick={() => onNavigate('listing', { categorySlug: 'smartphones' })} className="hover:outline hover:outline-1 hover:outline-white px-1 py-1 rounded">Mobiles</button>
