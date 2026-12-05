@@ -305,21 +305,10 @@ export default function Navbar({ onNavigate, onOpenPincodeModal, onOpenCategoryD
       <nav className="hidden md:flex h-[40px] items-center justify-between gap-4 bg-[#232f3e] px-4 text-white overflow-hidden">
         <div className="flex min-w-0 items-center gap-5 whitespace-nowrap text-[14px]">
           <button type="button" onClick={onOpenCategoryDrawer} className="flex items-center gap-1 font-bold px-1 py-1 rounded hover:outline hover:outline-1 hover:outline-white"><Menu className="h-5 w-5" />All</button>
-          <span className="px-1 py-1">Amazon Pay</span>
           <button onClick={() => onNavigate('listing', { categorySlug: 'smartphones' })} className="hover:outline hover:outline-1 hover:outline-white px-1 py-1 rounded">Mobiles</button>
           <span className="px-1 py-1">Prime⌄</span>
-          <span className="px-1 py-1">Today's Deals</span>
-          <span className="px-1 py-1">Coupons</span>
-          <span className="px-1 py-1">Flights</span>
-          <span className="px-1 py-1">Fresh</span>
-          <span className="px-1 py-1">Grocery &amp; Gourmet Foods</span>
           <span className="px-1 py-1">Electronics</span>
           <span className="px-1 py-1">New Releases</span>
-        </div>
-        <div className="hidden xl:flex shrink-0 items-center gap-2 whitespace-nowrap text-[12px] font-bold">
-          <span className="rounded bg-[#17618b] px-3 py-1 text-[#ffd814]">✈ IMPOSSIBLE TRAVEL DEALS</span>
-          <span>Up to 30% off* on flights</span>
-          <span className="rounded-full bg-[#ffd814] px-2 py-1 text-[#131921]">pay</span>
         </div>
       </nav>
 

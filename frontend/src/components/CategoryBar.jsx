@@ -3,14 +3,8 @@ import { Menu } from 'lucide-react';
 
 export default function CategoryBar({ onNavigate, onOpenCategoryDrawer }) {
   const categoryLinks = [
-    { label: 'Amazon Pay' },
     { label: 'Mobiles', slug: 'smartphones' },
     { label: 'Prime' },
-    { label: "Today's Deals" },
-    { label: 'Coupons' },
-    { label: 'Flights' },
-    { label: 'Fresh' },
-    { label: 'Grocery & Gourmet Foods' },
     { label: 'Electronics', slug: 'electronics' },
     { label: "Men's Shoes", slug: 'mens-shoes' },
     { label: "Kids' Shoes", slug: 'kids-shoes' },
@@ -59,20 +53,6 @@ export default function CategoryBar({ onNavigate, onOpenCategoryDrawer }) {
           )}
         </div>
 
-        <div
-          aria-disabled="true"
-          className="hidden xl:flex items-center gap-2 bg-[#002f5e] text-white px-3 py-1 rounded shrink-0 border border-sky-600/40"
-        >
-          <span className="text-cyan-400 font-black tracking-tight text-[11px] flex items-center gap-1">
-            ✈️ IMPOSSIBLE TRAVEL DEALS
-          </span>
-          <span className="text-white text-[11px] font-medium">
-            Up to 30% off* on flights
-          </span>
-          <span className="bg-[#ff9900] text-black font-black text-[9px] px-1 py-0.2 rounded leading-none">
-            pay
-          </span>
-        </div>
       </div>
     </nav>
   );
